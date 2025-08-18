@@ -1,6 +1,6 @@
 # 📑 Blog Generation with AWS Lambda + Bedrock + S3
 
-> 🚀 A serverless application that generates AI‑powered blog posts using **Amazon Bedrock models**, runs on **AWS Lambda**, and stores results in **Amazon S3**, all exposed securely via **API Gateway**.
+> 🚀 A serverless application that generates AI-powered blog posts using **Amazon Bedrock models**, runs on **AWS Lambda**, and stores results in **Amazon S3**, all exposed securely via **API Gateway (HTTP API)**.
 
 ---
 
@@ -18,7 +18,7 @@
 * **Serverless Compute**: Lambda handles all orchestration with minimal infra overhead.
 * **Persistent Storage**: Saves generated blogs into **S3 buckets**.
 * **API Gateway Integration**: Public HTTPS endpoint to trigger blog generation.
-* **IAM‑based Security**: Fine‑grained roles for Bedrock access and S3 writes.
+* **IAM-based Security**: Fine-grained roles for Bedrock access and S3 writes.
 
 ---
 
@@ -39,7 +39,7 @@ blog-generation/
 ## 🔁 Data Flow
 
 ```text
-Client Request (API Gateway HTTPS POST)
+Client Request (API Gateway HTTP POST)
            │
            ▼
      Lambda Function
@@ -57,13 +57,13 @@ API Gateway returns JSON → { status, s3_uri }
 
 ## 🔗 API Gateway Integration
 
-This project exposes the Lambda function via **Amazon API Gateway**, allowing external clients to invoke the blog generator securely.
+This project exposes the Lambda function via **Amazon API Gateway (HTTP API)**, allowing external clients to invoke the blog generator securely with a simple POST request.
 
 ### Setup
 
-* **Gateway Type**: REST API (proxy integration)
+* **Gateway Type**: HTTP API (Lambda integration)
 * **Endpoint**: `POST /generate-blog`
-* **Integration**: Lambda proxy → forwards request body to the Lambda handler
+* **Integration**: Lambda proxy → forwards request body directly to the Lambda handler
 * **Authentication Options**:
 
   * IAM authorization
@@ -89,19 +89,6 @@ curl -X POST https://<api-id>.execute-api.<region>.amazonaws.com/prod/generate-b
 
 ---
 
-## ⚙️ Configuration
-
-* **Lambda Role Policies**:
-
-  * `bedrock:InvokeModel` → to call chosen Bedrock model
-  * `s3:PutObject` → to write generated blogs into bucket
-* **Environment Variables**:
-
-  * `BEDROCK_MODEL_ID` = `meta.llama3-2-3b-instruct-v1:0` (or chosen model)
-  * `S3_BUCKET` = `blog-gen-bedrock-dev-artifacts`
-  * `S3_PREFIX` = `blog-output/`
-
----
 
 ## 🚀 Deployment
 
@@ -121,7 +108,7 @@ Upload to Lambda → Layers.
 
 ### 3) Connect API Gateway
 
-* Create **REST API** → resource `/generate-blog` → method `POST` → integrate with Lambda.
+* Create **HTTP API** → route `POST /generate-blog` → integrate with Lambda.
 * Deploy stage (`prod`).
 
 ---
@@ -142,7 +129,7 @@ Machine Learning Engineer — UK 🇬🇧
 
 ### What you get out of the box
 
-* Bedrock‑powered blog generation
-* Lambda + API Gateway serverless workflow
+* Bedrock-powered blog generation
+* Lambda + API Gateway (HTTP API) serverless workflow
 * Secure blog storage in S3
 * Minimal, extensible architecture
