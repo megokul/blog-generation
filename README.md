@@ -126,15 +126,6 @@ Upload to Lambda → Layers.
 
 ---
 
-## 🧰 Troubleshooting
-
-* **`AccessDenied` on Bedrock** → Ensure Lambda role has `bedrock:InvokeModel` for the correct model ID.
-* **`s3:PutObject` denied** → Add `s3:PutObject` for target bucket/prefix in IAM role.
-* **ValidationException** → Some models require an **inference profile ARN** instead of direct `modelId`. Update code accordingly.
-* **Empty ZIP on Windows** → Run `zip -r boto3-layer.zip python/` instead of `tar`.
-
----
-
 ## 📄 License
 
 Add a license of your choice (e.g., MIT) in `LICENSE`.
